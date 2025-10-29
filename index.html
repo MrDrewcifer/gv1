@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Google Voice Launcher</title>
+    <style>
+        /* Base Styling for the Launcher Screen */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden; 
+            background-color: #000; /* Black background for a clean launch */
+            font-family: Arial, sans-serif;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #launch-message {
+            font-size: 14px;
+            color: #ccc;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="launch-message">
+        Launching Google Voice...<br>
+        (Redirecting now)
+    </div>
+
+    <script>
+        // The target URL for the Google Voice web app
+        const GOOGLE_VOICE_URL = "https://voice.google.com/";
+        
+        // Use a very short delay to ensure the R1's web environment initializes fully before the redirect.
+        const REDIRECT_DELAY_MS = 100;
+
+        function launchGoogleVoice() {
+            console.log(`Redirecting to: ${GOOGLE_VOICE_URL}`);
+            // Use window.location.replace to navigate the entire browser window to Google Voice.
+            window.location.replace(GOOGLE_VOICE_URL);
+        }
+
+        // Wait for a moment before executing the redirect
+        setTimeout(launchGoogleVoice, REDIRECT_DELAY_MS);
+    </script>
+</body>
+</html>
